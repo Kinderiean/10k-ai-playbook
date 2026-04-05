@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The $10K AI Playbook — Whop Sales Page</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #0a0a0a;
+    color: #e0e0e0;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* ── Hero / Introduction ── */
+  .hero {
+    padding: 60px 0 40px;
+    text-align: center;
+  }
+
+  .badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #e94560, #c62a47);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-size: 42px;
+    font-weight: 900;
+    line-height: 1.15;
+    color: #ffffff;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 .gold { color: #f0c040; }
+  .hero h1 .accent { color: #e94560; }
+
+  .hero .subhead {
+    font-size: 18px;
+    color: #a0a0b0;
+    max-width: 560px;
+    margin: 0 auto 30px;
+    line-height: 1.6;
+  }
+
+  .hero .subhead strong { color: #f0c040; }
+
+  .social-proof {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+  }
+
+  .proof-item {
+    text-align: center;
+  }
+
+  .proof-num {
+    font-size: 28px;
+    font-weight: 800;
+    color: #f0c040;
+  }
+
+  .proof-label {
+    font-size: 12px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* ── Sections ── */
+  .section {
+    padding: 50px 0;
+    border-top: 1px solid #1a1a2e;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #e94560;
+    margin-bottom: 12px;
+  }
+
+  h2 {
+    font-size: 30px;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+
+  h2 .gold { color: #f0c040; }
+
+  h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 16px;
+    color: #b0b0c0;
+    margin-bottom: 16px;
+  }
+
+  p strong { color: #e0e0e0; }
+
+  /* ── Pain Points ── */
+  .pain-list {
+    list-style: none;
+    margin: 20px 0;
+  }
+
+  .pain-list li {
+    padding: 14px 16px 14px 50px;
+    margin-bottom: 10px;
+    background: #111118;
+    border-left: 3px solid #e94560;
+    border-radius: 6px;
+    position: relative;
+    font-size: 15px;
+    color: #c8c8d8;
+  }
+
+  .pain-list li::before {
+    content: '✕';
+    position: absolute;
+    left: 18px;
+    color: #e94560;
+    font-weight: 800;
+    font-size: 16px;
+  }
+
+  /* ── Solution List ── */
+  .solution-list {
+    list-style: none;
+    margin: 20px 0;
+  }
+
+  .solution-list li {
+    padding: 14px 16px 14px 50px;
+    margin-bottom: 10px;
+    background: #0d1a0d;
+    border-left: 3px solid #34d399;
+    border-radius: 6px;
+    position: relative;
+    font-size: 15px;
+    color: #c8c8d8;
+  }
+
+  .solution-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 18px;
+    color: #34d399;
+    font-weight: 800;
+    font-size: 16px;
+  }
+
+  /* ── Value Stack ── */
+  .value-stack {
+    margin: 30px 0;
+  }
+
+  .value-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    margin-bottom: 8px;
+    background: #111118;
+    border-radius: 8px;
+    border: 1px solid #1a1a2e;
+  }
+
+  .value-item .name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #e0e0e0;
+  }
+
+  .value-item .name .tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    color: #f0c040;
+    background: rgba(240, 192, 64, 0.12);
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+
+  .value-item .price {
+    font-size: 15px;
+    font-weight: 700;
+    color: #888;
+    text-decoration: line-through;
+  }
+
+  .value-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 20px;
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border-radius: 8px;
+    border: 1px solid #2a2a4a;
+    margin-top: 12px;
+  }
+
+  .value-total .name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .value-total .price {
+    font-size: 18px;
+    font-weight: 800;
+    color: #888;
+    text-decoration: line-through;
+  }
+
+  /* ── Price Box ── */
+  .price-box {
+    text-align: center;
+    padding: 40px 30px;
+    background: linear-gradient(135deg, #0f0f1e, #1a1a2e);
+    border: 2px solid #f0c040;
+    border-radius: 16px;
+    margin: 30px 0;
+    position: relative;
+  }
+
+  .price-box .you-pay {
+    font-size: 13px;
+    font-weight: 600;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+
+  .price-box .old-price {
+    font-size: 22px;
+    color: #666;
+    text-decoration: line-through;
+    margin-bottom: 4px;
+  }
+
+  .price-box .actual-price {
+    font-size: 56px;
+    font-weight: 900;
+    color: #f0c040;
+    line-height: 1.1;
+  }
+
+  .price-box .actual-price sup {
+    font-size: 28px;
+    vertical-align: super;
+  }
+
+  .price-box .one-time {
+    font-size: 14px;
+    color: #888;
+    margin-top: 4px;
+  }
+
+  .price-box .savings {
+    display: inline-block;
+    background: #e94560;
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-top: 14px;
+  }
+
+  /* ── CTA Button ── */
+  .cta-btn {
+    display: block;
+    width: 100%;
+    padding: 18px 30px;
+    background: linear-gradient(135deg, #f0c040, #e6a800);
+    color: #0a0a0a;
+    font-size: 18px;
+    font-weight: 800;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    margin: 20px 0;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(240, 192, 64, 0.3);
+  }
+
+  .cta-sub {
+    text-align: center;
+    font-size: 13px;
+    color: #666;
+    margin-top: -10px;
+    margin-bottom: 20px;
+  }
+
+  /* ── Bonus Cards ── */
+  .bonus-card {
+    background: #111118;
+    border: 1px solid #2a2a4a;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bonus-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, #f0c040, #e94560);
+  }
+
+  .bonus-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: #f0c040;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .bonus-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 6px;
+  }
+
+  .bonus-desc {
+    font-size: 14px;
+    color: #888;
+    margin-bottom: 8px;
+  }
+
+  .bonus-value {
+    font-size: 13px;
+    font-weight: 700;
+    color: #e94560;
+  }
+
+  /* ── Guarantee ── */
+  .guarantee-box {
+    text-align: center;
+    padding: 36px 30px;
+    background: #0d1a0d;
+    border: 1px solid #1a3a1a;
+    border-radius: 12px;
+    margin: 30px 0;
+  }
+
+  .guarantee-box .shield {
+    font-size: 48px;
+    margin-bottom: 12px;
+  }
+
+  .guarantee-box h3 {
+    color: #34d399;
+    margin-top: 0;
+  }
+
+  .guarantee-box p {
+    color: #8ab89a;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* ── Urgency Bar ── */
+  .urgency-bar {
+    background: linear-gradient(135deg, #e94560, #c62a47);
+    padding: 16px 20px;
+    border-radius: 10px;
+    text-align: center;
+    margin: 24px 0;
+  }
+
+  .urgency-bar p {
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .urgency-bar strong {
+    color: #ffe066;
+  }
+
+  /* ── FAQ ── */
+  .faq-item {
+    padding: 20px 0;
+    border-bottom: 1px solid #1a1a2e;
+  }
+
+  .faq-q {
+    font-size: 16px;
+    font-weight: 700;
+    color: #e0e0e0;
+    margin-bottom: 8px;
+  }
+
+  .faq-a {
+    font-size: 14px;
+    color: #888;
+    line-height: 1.6;
+  }
+
+  /* ── Transition Quote ── */
+  .quote-block {
+    text-align: center;
+    padding: 40px 20px;
+    margin: 20px 0;
+  }
+
+  .quote-block .quote {
+    font-size: 22px;
+    font-weight: 700;
+    font-style: italic;
+    color: #f0c040;
+    line-height: 1.4;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  /* ── Comparison ── */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 24px 0;
+  }
+
+  .compare-col {
+    padding: 24px;
+    border-radius: 12px;
+  }
+
+  .compare-col.bad {
+    background: #1a0d0d;
+    border: 1px solid #3a1a1a;
+  }
+
+  .compare-col.good {
+    background: #0d1a0d;
+    border: 1px solid #1a3a1a;
+  }
+
+  .compare-col h4 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .compare-col.bad h4 { color: #e94560; }
+  .compare-col.good h4 { color: #34d399; }
+
+  .compare-col li {
+    font-size: 13px;
+    color: #999;
+    margin-bottom: 8px;
+    list-style: none;
+    padding-left: 20px;
+    position: relative;
+  }
+
+  .compare-col.bad li::before { content: '✕'; position: absolute; left: 0; color: #e94560; }
+  .compare-col.good li::before { content: '✓'; position: absolute; left: 0; color: #34d399; }
+
+  /* ── Hustle Models Grid ── */
+  .models-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 24px 0;
+  }
+
+  .model-card {
+    background: #111118;
+    border: 1px solid #1a1a2e;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .model-card .model-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #e0e0e0;
+  }
+
+  .model-card .model-range {
+    font-size: 15px;
+    font-weight: 800;
+    color: #f0c040;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    padding: 40px 0;
+    border-top: 1px solid #1a1a2e;
+  }
+
+  .footer p {
+    font-size: 12px;
+    color: #555;
+  }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 30px; }
+    h2 { font-size: 24px; }
+    .price-box .actual-price { font-size: 44px; }
+    .compare-grid { grid-template-columns: 1fr; }
+    .social-proof { gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- 1. INTRODUCTION / HERO -->
+  <!-- ═══════════════════════════════════ -->
+  <section class="hero">
+    <div class="badge">2026 Edition — Limited Launch Price</div>
+
+    <h1>The Exact System to Build a <span class="gold">$10K/Month</span> AI Side Hustle<br><span class="accent">Without Technical Skills</span></h1>
+
+    <p class="subhead">5 proven business models. Step-by-step playbooks. Real numbers. Go from <strong>"I don't know where to start"</strong> to your first $1,000 — in 30 days or less.</p>
+
+    <div class="social-proof">
+      <div class="proof-item">
+        <div class="proof-num">$124B</div>
+        <div class="proof-label">Digital Market Size</div>
+      </div>
+      <div class="proof-item">
+        <div class="proof-num">5</div>
+        <div class="proof-label">Proven Models</div>
+      </div>
+      <div class="proof-item">
+        <div class="proof-num">30</div>
+        <div class="proof-label">Day Action Plan</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- 2. REAL CAUSE OF THE PROBLEM -->
+  <!-- ═══════════════════════════════════ -->
+  <section class="section">
+    <div class="section-label">The Real Problem</div>
+    <h2>You're Not Broke Because You're Lazy.<br>You're Broke Because <span class="gold">Nobody Showed You the System.</span></h2>
+
+    <p>You've watched the YouTube videos. You've scrolled through Twitter threads about people making $10K/month online. You've tried following along. And nothing stuck.</p>
+
+    <p>Here's what nobody tells you: <strong>the information isn't the problem.</strong> There are millions of free videos about making money online. The problem is that none of them give you a complete, step-by-step system built for 2026 — one that accounts for the AI tools that changed everything.</p>
+
+    <ul class="pain-list">
+      <li>You've spent hours watching "make money online" content but have $0 to show for it</li>
+      <li>You know AI is the biggest opportunity right now but have no idea where to start</li>
+      <li>You've tried freelancing or selling something but couldn't get consistent clients</li>
+      <li>You're stuck in a 9-5 with no clear path to building something on the side</li>
+      <li>You see people half as smart as you making money online and wonder what they know that you don't</li>
+      <li>You're overwhelmed by the number of AI tools and don't know which ones actually matter</li>
+    </ul>
+
+    <p>The gap between where you are and where you want to be isn't talent, luck, or connections. <strong>It's having a proven playbook that shows you exactly what to do, in what order, with what tools.</strong></p>
+  </section>
+
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- 3. SOLUTION MECHANISM -->
+  <!-- ═══════════════════════════════════ -->
+  <section class="section">
+    <div class="section-label">The Solution</div>
+    <h2>What If You Had the <span class="gold">Exact Playbook</span> That People Charging $5,000 for Coaching Use?</h2>
+
+    <p>The $10K AI Playbook isn't another generic "how to make money" guide. It's a complete operating system — 5 proven business models, each with step-by-step workflows, exact pricing strategies, client acquisition scripts, and the AI tools that make it all run at 10x speed.</p>
+
+    <p>This is the same system that AI agency owners, top Whop creators, and freelancers earning $10K-$30K/month use every day. The difference? They figured it out through months of trial and error. <strong>You get the shortcut.</strong></p>
+
+    <div class="models-grid">
+      <div class="model-card">
+        <span class="model-name">AI Content Agency</span>
+        <span class="model-range">$5K - $25K/mo</span>
+      </div>
+      <div class="model-card">
+        <span class="model-name">AI Freelance Services</span>
+        <span class="model-range">$3K - $15K/mo</span>
+      </div>
+      <div class="model-card">
+        <span class="model-name">Digital Products with AI</span>
+        <span class="model-range">$2K - $50K/mo</span>
+      </div>
+      <div class="model-card">
+        <span class="model-name">AI Automation Services</span>
+        <span class="model-range">$5K - $30K/mo</span>
+      </div>
+      <div class="model-card">
+        <span class="model-name">Faceless Content Empire</span>
+        <span class="model-range">$1K - $20K/mo</span>
+      </div>
+    </div>
+
+    <p>You don't need to do all five. <strong>Pick one.</strong> Follow the step-by-step playbook. Hit your first $1,000. Then decide if you want to stack another stream on top.</p>
+  </section>
+
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- 4. THE DAMAGE / COST OF INACTION -->
+  <!-- ═══════════════════════════════════ -->
+  <section class="section">
+    <div class="section-label">The Cost of Waiting</div>
+    <h2>Every Month You Wait Is <span class="gold">$1,000+ You'll Never Get Back</span></h2>
+
+    <p>AI is moving fast. The people who start NOW are building client bases, growing audiences, and locking in recurring revenue. The people who wait 6 months will face more competition, higher tool costs, and a market that's already moved on without them.</p>
+
+    <div class="compare-grid">
+      <div class="compare-col bad">
+        <h4>Without a system</h4>
+        <ul>
+          <li>Watch more YouTube, take no action</li>
+          <li>Jump between tools every week</li>
+          <li>Underprice your work, attract bad clients</li>
+          <li>Stay stuck at the same income for years</li>
+          <li>Watch others pass you by</li>
+        </ul>
+      </div>
+      <div class="compare-col good">
+        <h4>With the playbook</h4>
+        <ul>
+          <li>Follow a proven 30-day launch plan</li>
+          <li>Use only the 5-6 tools that matter</li>
+          <li>Charge premium prices with confidence</li>
+          <li>Build to $10K/mo in 3-6 months</li>
+          <li>Stack multiple AI income streams</li>
+        </ul>
+      </div>
+    </div>
+
+    <p>This isn't about getting rich overnight. It's about building a real skill set with real tools that generate real income — while everyone else is still stuck in "research mode."</p>
+  </section>
+
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- 5. TRANSITION -->
+  <!-- ═══════════════════════════════════ -->
+  <section class="section">
+    <div class="quote-block">
+      <p class="quote">"The best time to start was yesterday. The second best time is right now — but with a system that actually works."</p>
+    </div>
+
+    <p style="text-align: center; color: #888;">Imagine looking at your phone 30 days from now and seeing your first payment notification. That's not a dream. It's a Tuesday — if you have the right playbook.</p>
+  </section>
+
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- 6. THE PRODUCT -->
+  <!-- ═══════════════════════════════════ -->
+  <section class="section">
+    <div class="section-label">What's Inside</div>
+    <h2>Introducing <span class="gold">The $10K AI Playbook</span></h2>
+
+    <p>A 30+ page, no-fluff, step-by-step system for building a $1K-$10K/month AI-powered side hustle — even if you have zero technical skills, zero audience, and less than $50 to start.</p>
+
+    <ul class="solution-list">
+      <li><strong>5 complete business models</strong> with exact workflows, pricing, and client acquisition strategies</li>
+      <li><strong>The AI Toolkit Guide</strong> — the only 6 tools you need and how to use each one like a pro</li>
+      <li><strong>The Prompt Engineering Framework</strong> — the 5-step system for getting premium output from any AI tool</li>
+      <li><strong>30-Day Launch Blueprint</strong> — your day-by-day action plan from zero to first dollar</li>
+      <li><strong>Scaling Playbook</strong> — the 4 levers to go from $1K to $10K/month</li>
+      <li><strong>Ready-to-use prompt templates</strong> you can copy and paste today for client research, content creation, email sequences, sales pages, and more</li>
+      <li><strong>Complete tools directory</strong> with costs, use cases, and alternatives</li>
+      <li><strong>Revenue math breakdowns</strong> — exact numbers showing what $10K/month looks like for each model</li>
+    </ul>
+  </section>
+
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- 7. THE OFFER + VALUE STACK -->
+  <!-- ═══════════════════════════════════ -->
+  <section class="section">
+    <div class="section-label">The Offer</div>
+    <h2>Here's Everything You're Getting<br><span class="gold">For Less Than a Tank of Gas</span></h2>
+
+    <div class="value-stack">
+      <div class="value-item">
+        <span class="name">The $10K AI Playbook (Full 30+ Page Guide) <span class="tag">CORE</span></span>
+        <span class="price">$97</span>
+      </div>
+      <div class="value-item">
+        <span class="name">5 Complete Business Model Blueprints</span>
+        <span class="price">$197</span>
+      </div>
+      <div class="value-item">
+        <span class="name">30-Day Launch Action Plan</span>
+        <span class="price">$47</span>
+      </div>
+      <div class="value-item">
+        <span class="name">AI Prompt Engineering Framework</span>
+        <span class="price">$67</span>
+      </div>
+      <div class="value-item">
+        <span class="name">10 Ready-to-Use Prompt Templates</span>
+        <span class="price">$37</span>
+      </div>
+      <div class="value-item">
+        <span class="name">Complete AI Tools Directory (14+ tools rated)</span>
+        <span class="price">$27</span>
+      </div>
+      <div class="value-item">
+        <span class="name">Revenue Scaling Playbook ($1K to $10K)</span>
+        <span class="price">$47</span>
+      </div>
+
+      <div class="value-total">
+        <span class="name">TOTAL VALUE</span>
+        <span class="price">$519</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- 8. CTA + SCARCITY -->
+  <!-- ═══════════════════════════════════ -->
+  <section class="section" style="border: none; padding-top: 0;">
+    <div class="price-box">
+      <div class="you-pay">You pay today</div>
+      <div class="old-price">$519</div>
+      <div class="actual-price"><sup>$</sup>29<sup>.60</sup></div>
+      <div class="one-time">One-time payment. Lifetime access. No subscriptions.</div>
+      <div class="savings">YOU SAVE $489.40 (94% OFF)</div>
+    </div>
+
+    <a href="https://whop.com/checkout/plan_x4XR2KPkg8Lno" target="_blank" rel="noopener" class="cta-btn">GET INSTANT ACCESS — $29.60</a>
+    <p class="cta-sub">Instant digital delivery. Start reading in 60 seconds.</p>
+
+    <div class="urgency-bar">
+      <p>Launch pricing won't last. Once this hits <strong>100 sales</strong>, the price goes to <strong>$67</strong>. No exceptions.</p>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- 9. BONUSES -->
+  <!-- ═══════════════════════════════════ -->
+  <section class="section">
+    <div class="section-label">Free Bonuses</div>
+    <h2>Plus, You're Getting These <span class="gold">Bonuses Free</span></h2>
+
+    <div class="bonus-card">
+      <div class="bonus-num">Bonus #1</div>
+      <div class="bonus-title">The AI Content Agency Quick-Start Kit</div>
+      <div class="bonus-desc">Client onboarding template, content calendar, brand voice questionnaire, and proposal template — everything you need to sign and serve your first client this week.</div>
+      <div class="bonus-value">Value: $67 — Yours FREE</div>
+    </div>
+
+    <div class="bonus-card">
+      <div class="bonus-num">Bonus #2</div>
+      <div class="bonus-title">50 High-Converting Cold DM Scripts</div>
+      <div class="bonus-desc">Proven outreach messages for Instagram, LinkedIn, and email. Tested across 1,000+ sends. Just fill in the blanks with your niche and offer. These are the exact scripts that land $500-$2,000/month clients.</div>
+      <div class="bonus-value">Value: $47 — Yours FREE</div>
+    </div>
+
+    <div class="bonus-card">
+      <div class="bonus-num">Bonus #3</div>
+      <div class="bonus-title">The Faceless YouTube Starter Pack</div>
+      <div class="bonus-desc">Script templates, thumbnail formulas, niche research framework, and a 12-week content calendar for launching a faceless channel that actually grows. Includes the exact CPM data for the top 7 niches in 2026.</div>
+      <div class="bonus-value">Value: $37 — Yours FREE</div>
+    </div>
+
+    <div class="bonus-card">
+      <div class="bonus-num">Bonus #4</div>
+      <div class="bonus-title">AI Automation Workflow Library (10 Done-For-You Flows)</div>
+      <div class="bonus-desc">Pre-built Make.com and Zapier workflow blueprints for the 10 most profitable automations businesses will pay for. Just clone, customize, and sell. Each one is worth $300-$1,500 as a client project.</div>
+      <div class="bonus-value">Value: $97 — Yours FREE</div>
+    </div>
+
+    <div class="bonus-card">
+      <div class="bonus-num">Bonus #5</div>
+      <div class="bonus-title">Digital Product Launch Checklist</div>
+      <div class="bonus-desc">The exact 7-day timeline for going from idea to selling product on Whop. Includes validation framework, pricing psychology tips, and the launch email/social templates that drive first-week sales.</div>
+      <div class="bonus-value">Value: $27 — Yours FREE</div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- 10. URGENCY -->
+  <!-- ═══════════════════════════════════ -->
+  <section class="section">
+    <div class="section-label">Don't Wait</div>
+    <h2>This Price Is <span class="gold">Temporary</span></h2>
+
+    <p>$29.60 is the launch price. It's intentionally underpriced because we want early buyers to get insane value, leave reviews, and tell their friends. But once this hits 100 copies sold, the price jumps to $67 — and it will keep climbing after that.</p>
+
+    <p>Think about it this way: <strong>one single freelance project landed from this playbook pays for it 10-50x over.</strong> One digital product sale covers the cost. One automation client covers it 20x. The ROI isn't a question — it's a math problem you can solve in 30 seconds.</p>
+
+    <a href="https://whop.com/checkout/plan_x4XR2KPkg8Lno" target="_blank" rel="noopener" class="cta-btn">LOCK IN $29.60 BEFORE THE PRICE DOUBLES</a>
+    <p class="cta-sub">Instant access. Start building your AI side hustle today.</p>
+  </section>
+
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- 12. OPTIONS / FAQ -->
+  <!-- ═══════════════════════════════════ -->
+  <section class="section">
+    <div class="section-label">Questions</div>
+    <h2>Got Questions? <span class="gold">Here Are Answers.</span></h2>
+
+    <div class="faq-item">
+      <div class="faq-q">Do I need technical skills or coding experience?</div>
+      <div class="faq-a">No. Every tool and method in this playbook is designed for non-technical people. If you can type and follow step-by-step instructions, you have everything you need.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">How much money do I need to start?</div>
+      <div class="faq-a">$20-$50/month for AI tools (ChatGPT Plus is $20/mo). Some models can start at $0. This isn't a business that requires thousands in startup capital.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">How fast can I realistically make money?</div>
+      <div class="faq-a">The freelance model can generate income within 1-2 weeks. The content agency model typically takes 2-4 weeks for your first client. Digital products can start selling within 1-2 weeks of launch. These aren't guarantees — they're realistic timelines if you follow the system.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Is this just ChatGPT copy-paste advice?</div>
+      <div class="faq-a">Not even close. This is a complete business system — client acquisition strategies, pricing frameworks, production workflows, scaling playbooks, and prompt templates. The AI tools are part of the system, not the whole thing.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Will this still work if the market is "saturated"?</div>
+      <div class="faq-a">The digital product market hit $124 billion in 2026 and is growing 15-20% per year. Saturation is a myth told by people who aren't in the game. The demand for AI-powered services is growing faster than the supply of people who can deliver them.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">What if I'm already working a 9-5?</div>
+      <div class="faq-a">This playbook was built for people with full-time jobs. Every model can be executed in 1-3 hours per day. The 30-day plan is designed around a realistic schedule, not a fantasy where you have 8 free hours a day.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">What exactly do I get after I purchase?</div>
+      <div class="faq-a">You get instant access to The $10K AI Playbook (30+ page PDF guide) plus all 5 bonuses — the AI Content Agency Quick-Start Kit, 50 Cold DM Scripts, Faceless YouTube Starter Pack, AI Automation Workflow Library, and Digital Product Launch Checklist. Everything is delivered digitally through Whop the moment you purchase. No waiting, no emails, no hoops.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Is this just theory or do I actually get actionable steps?</div>
+      <div class="faq-a">Every chapter gives you the exact steps, tools, pricing, and scripts to start. This isn't a motivational ebook. It's a blueprint — you'll know exactly what to do on Day 1, what to charge, how to find clients, and how to deliver results using AI.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">How is this different from free YouTube tutorials?</div>
+      <div class="faq-a">Free tutorials give you pieces. One video on ChatGPT prompts, another on freelancing, another on automation — none of them connected. This playbook gives you 5 complete business models in one place, with the pricing, outreach scripts, and workflows already built. It saves you months of piecing things together yourself.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Will this work in my country?</div>
+      <div class="faq-a">Yes. Everything in the playbook uses online tools and remote work models. As long as you have internet access and can use AI tools like ChatGPT, you can build any of the 5 side hustles from anywhere in the world.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Is this a one-time payment or a subscription?</div>
+      <div class="faq-a">One-time payment of $29.60. You get lifetime access to the playbook, all bonuses, and any future updates. No recurring charges, no hidden fees.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Will the price stay at $29.60?</div>
+      <div class="faq-a">No. This is launch pricing. Once we hit 100 sales, the price goes to $67 and will keep climbing from there. If you're reading this and it's still $29.60, you're getting the best deal this product will ever have.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">I already use ChatGPT. Will I learn anything new?</div>
+      <div class="faq-a">Using ChatGPT for random tasks and using AI to build a $10K/month side business are two completely different things. This playbook shows you how to turn AI into a revenue engine — with specific business models, client acquisition strategies, and pricing frameworks that most ChatGPT users never think about.</div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- FINAL CTA -->
+  <!-- ═══════════════════════════════════ -->
+  <section class="section" style="text-align: center;">
+    <h2>Your Future Self Will Either<br><span class="gold">Thank You or Ask "Why Didn't I Start Sooner?"</span></h2>
+
+    <p style="max-width: 500px; margin: 0 auto 24px; text-align: center;">For less than the price of two coffees, you get the complete system to build a real AI income stream. The only question is: are you going to keep scrolling, or are you going to start building?</p>
+
+    <div class="price-box" style="max-width: 400px; margin: 20px auto;">
+      <div class="you-pay">Today only</div>
+      <div class="old-price">$519</div>
+      <div class="actual-price"><sup>$</sup>29<sup>.60</sup></div>
+      <div class="one-time">One-time. Lifetime access. All bonuses included.</div>
+    </div>
+
+    <a href="https://whop.com/checkout/plan_x4XR2KPkg8Lno" target="_blank" rel="noopener" class="cta-btn" style="max-width: 500px; margin: 20px auto;">GET THE $10K AI PLAYBOOK NOW — $29.60</a>
+    <p class="cta-sub">Secure checkout. Instant delivery. Lifetime access.</p>
+  </section>
+
+
+  <div class="footer">
+    <p>The $10K AI Playbook | 2026 Edition</p>
+    <p style="margin-top: 6px;">Results vary. This is a educational product, not a guarantee of income.</p>
+  </div>
+
+</div>
+
+</body>
+</html>
